@@ -112,94 +112,6 @@ function Footer({ home = false }: { home?: boolean }) {
   )
 }
 
-function PaperPlane() {
-  const planeRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const plane = planeRef.current
-    const landing = plane?.closest('.landing') as HTMLElement | null
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (!plane || !landing || reducedMotion.matches) return
-
-    let nextTimer = 0
-    let animation: Animation | undefined
-    let disposed = false
-
-    const fly = () => {
-      if (disposed || reducedMotion.matches) return
-      const width = landing.clientWidth
-      const planeWidth = plane.getBoundingClientRect().width
-      const direction = Math.random() < 0.5 ? 1 : -1
-      const startX = direction === 1 ? -planeWidth - 12 : width + 12
-      const endX = direction === 1 ? width + 12 : -planeWidth - 12
-      plane.style.top = `${19 + Math.random() * 62}%`
-      const swing = 18 + Math.random() * 44
-      const baseAngle = direction === 1 ? 0 : 180
-      const points = [0, 0.24, 0.5, 0.76, 1].map((fraction, index) => {
-        const x = startX + (endX - startX) * fraction
-        const y = index === 0 || index === 4 ? 0 : (Math.random() - 0.5) * swing * 2
-        const angle = baseAngle + (Math.random() - 0.5) * 12
-        return { transform: `translate(${x}px, ${y}px) rotate(${angle}deg)` }
-      })
-      animation = plane.animate(points, {
-        duration: 11000 + Math.random() * 9000,
-        easing: 'ease-in-out',
-        fill: 'forwards',
-      })
-      animation.onfinish = () => {
-        nextTimer = window.setTimeout(fly, 900 + Math.random() * 3200)
-      }
-    }
-
-    nextTimer = window.setTimeout(fly, 1200 + Math.random() * 1800)
-    const handleMotionChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        window.clearTimeout(nextTimer)
-        animation?.cancel()
-      } else {
-        fly()
-      }
-    }
-    reducedMotion.addEventListener('change', handleMotionChange)
-
-    return () => {
-      disposed = true
-      window.clearTimeout(nextTimer)
-      animation?.cancel()
-      reducedMotion.removeEventListener('change', handleMotionChange)
-    }
-  }, [])
-
-  return (
-    <div className="paper-plane" aria-hidden="true" ref={planeRef}>
-      <svg viewBox="0 0 64 48">
-        <path
-          d="M4 20.2 59.2 3.8 43.1 44.1 30.4 28.3 18.8 37l2-13.3L4 20.2Z"
-          fill="currentColor"
-          stroke="#393b37"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="m20.8 23.7 38.4-19.9M30.4 28.3l12.7 15.8-1.4-23.2"
-          fill="none"
-          stroke="#f3efe7"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="m20.8 23.7 20.9-2.8"
-          fill="none"
-          stroke="#393b37"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  )
-}
-
 function HomePage() {
   const [message, setMessage] = useState('')
 
@@ -217,7 +129,6 @@ function HomePage() {
   return (
     <main>
       <section className="landing" id="top">
-        <PaperPlane />
         <div className="paper">
           <Header home />
           <div className="paper-main">

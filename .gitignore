@@ -4,8 +4,6 @@ dist/
 target/
 
 # Local environment and secrets
-.env
-.env.*
 !.env.example
 
 # Logs and temporary files
@@ -20,7 +18,7 @@ lerna-debug.log*
 # Operating system and local editor state
 .DS_Store
 .idea/
-.vscode/*
 !.vscode/extensions.json
 *.swp
 *.swo
+config.bat
