@@ -1,0 +1,8 @@
+[package]
+name = "kanso-waitlist"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "kanso-waitlist"
+path = "src/main.rs"
