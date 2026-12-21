@@ -1,30 +1,22 @@
 # Kanso
 
-A static Kanso waitlist site with clean page routes and a small Rust HTTP server.
+A small React and TypeScript waitlist site for Kanso.
 
-## Project layout
-
-- `index.html`: home page
-- `pages/`: the secondary page documents
-- `public/assets/`: shared page CSS and navigation script
-- `public/images/`: SVG artwork
-- `src/main.rs`: optional Rust server
-
-## Run with Vite
+## Run the site
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Run with Python
+Vite prints the local address, usually `http://localhost:5173`. The home page and the About, How it works, and What we leave out views share one React entry in `src/App.tsx`.
+
+## Build
 
 ```sh
-python3 -m http.server 8000
+npm run build
 ```
 
-## Run with Rust
+## Optional Rust static server
 
-```sh
-cargo run
-```
+After building the site, run `cargo run` to serve the `dist/` output at `http://127.0.0.1:3000`.
