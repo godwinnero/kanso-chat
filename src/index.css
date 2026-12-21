@@ -267,6 +267,16 @@ input {
   color: var(--green);
   font-size: 14px;
 }
+.arrow-icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .paper-main {
   width: min(100%, 600px);
   text-align: center;
@@ -348,6 +358,10 @@ input {
   box-shadow: inset 0 0 0 1px #81847d;
 }
 .signup button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   position: relative;
   z-index: 1;
   border: 0;
@@ -946,6 +960,10 @@ h1 em {
   color: #4c504b;
   font-size: 12px;
   font-weight: 600;
+}
+.back-link .arrow-icon {
+  width: 12px;
+  height: 12px;
 }
 .back-link:hover {
   color: #858780;

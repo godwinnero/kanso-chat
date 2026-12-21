@@ -6,6 +6,20 @@ const navigation = [
   { href: '/what-we-leave-out', label: 'What we leave out' },
 ]
 
+function ArrowIcon() {
+  return (
+    <svg
+      className="arrow-icon"
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M3.25 12.75 12.5 3.5M5 3.5h7.5V11" />
+    </svg>
+  )
+}
+
 function Wordmark({ children = 'kanso' }: { children?: string }) {
   return <span className="wordmark-inline">{children}</span>
 }
@@ -62,12 +76,12 @@ function Header({ home = false }: { home?: boolean }) {
           <div className="menu-heading">Explore Kanso</div>
           {!home && (
             <a href="/">
-              Home <span>↗</span>
+              Home <span><ArrowIcon /></span>
             </a>
           )}
           {navigation.map((item) => (
             <a href={item.href} key={item.href}>
-              {item.label} <span>↗</span>
+              {item.label} <span><ArrowIcon /></span>
             </a>
           ))}
         </nav>
@@ -225,7 +239,7 @@ function HomePage() {
                 aria-label="Your email address"
                 required
               />
-              <button type="submit">Join the waitlist&nbsp; ↗</button>
+              <button type="submit">Join the waitlist&nbsp; <ArrowIcon /></button>
             </form>
             <div className="message" aria-live="polite">
               {message}
@@ -285,7 +299,7 @@ function AboutPage() {
           If you’re going to text your friends anyway, you should feel at peace doing it.
         </p>
         <a className="back-link" href="/">
-          Back to the waitlist <span>↗</span>
+          Back to the waitlist <span><ArrowIcon /></span>
         </a>
       </main>
     </ContentLayout>
@@ -346,7 +360,7 @@ function HowItWorksPage() {
           ))}
         </div>
         <a className="back-link" href="/#waitlist-form">
-          Bring your friends <span>↗</span>
+          Bring your friends <span><ArrowIcon /></span>
         </a>
       </main>
     </ContentLayout>
@@ -379,7 +393,7 @@ function WhatWeLeaveOutPage() {
           </p>
         </div>
         <a className="back-link" href="/">
-          Back to the waitlist <span>↗</span>
+          Back to the waitlist <span><ArrowIcon /></span>
         </a>
       </main>
     </ContentLayout>
